@@ -2,130 +2,195 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Merry Santa! Enhanced Edition 🎄</title>
+    <title>Merry Christmas Card! 🎄</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-        .container { max-width: 800px; margin: 0 auto; }
-        h1 { font-size: 3.5em; color: #ff4d4d; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); margin-bottom: 30px; }
-        .santa { font-size: 10em; animation: bounce 2s ease-in-out infinite; }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
-        .greeting { font-size: 2em; margin: 30px 0; color: #ffd700; }
-        .message { font-size: 1.3em; line-height: 1.8; margin-bottom: 40px; }
-        .snowflakes { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
-        .snowflake { position: absolute; color: white; font-size: 2em; animation: fall linear infinite; }
-        @keyframes fall { to { transform: translateY(100vh); } }
-        .gifts { display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
-        .gift { 
-            background: linear-gradient(45deg, #e74c3c, #c0392b);
-            padding: 20px 30px; border-radius: 10px; font-weight: bold;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3); cursor: pointer;
-            transition: all 0.3s ease; position: relative; overflow: hidden;
-        }
-        .gift:hover { transform: translateY(-10px) scale(1.05); box-shadow: 0 8px 16px rgba(0,0,0,0.4); background: linear-gradient(45deg, #ff6b6b, #d93d3d); }
-        footer { 
-            margin-top: 20px; 
-            color: #ffd700; 
-            font-size: 1em;
-            padding: 15px 25px;
-            background: linear-gradient(180deg, rgba(118,65,52,0.3), rgba(255,255,255,0));
-            border-radius: 8px;
-        }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #1a2a3a, #2c4d6e); color: white; padding: 30px 20px; overflow-x: hidden; }
+        .container { max-width: 900px; margin: 0 auto; text-align: center; }
+        h1 { font-size: 3em; color: #ff6b6a; margin-bottom: 20px; animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 10px #ff6b6a; } to { text-shadow: 0 0 20px #ff4d4d; } }
+        .greeting { font-size: 1.8em; color: #ffd700; margin-bottom: 25px; }
+        .message { font-size: 1.2em; line-height: 1.6; max-width: 700px; margin: 0 auto 30px; opacity: 0.95; }
+        .snow-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: hidden; }
+        .snowflake { position: absolute; color: #e8f4f8; font-size: 2em; animation: fall linear infinite; opacity: 0.6; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+        .card-container { margin: 40px auto; background: white; color: #2c3e50; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+        .tree-svg { width: 450px; height: auto; display: block; margin: 0 auto; border-radius: 10px; }
+        .branch { fill: url(#treeGradient); stroke-linecap: round; stroke: #1a3d35; stroke-width: 3; cursor: pointer; transition: all 0.2s ease; }
+        .branch:hover { filter: brightness(1.1); }
+        .light { fill: #fff; opacity: 0.6; transition: all 0.3s ease; filter: drop-shadow(0 0 5px currentColor); cursor: pointer; position: absolute; text-align: center; line-height: 1; font-size: 1.4em; white-space: pre; }
+        .light:hover { opacity: 1; transform: scale(1.3) rotate(-10deg); z-index: 10; }
+        .decoration { font-size: 2em; position: absolute; user-select: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+        .decoration.animate { animation: fadeOut 0.5s ease forwards; }
+        @keyframes fadeOut { to { opacity: 0; transform: scale(1.5) translateX(20px); } }
+        .counter { display: inline-block; padding: 8px 20px; background: rgba(255,255,255,.1); border-radius: 25px; margin-bottom: 15px; font-size: 1.2em; }
+        .count-number { font-weight: bold; color: #ffd700; font-size: 1.4em; min-width: 36px; }
+        .controls { display: flex; gap: 8px; justify-content: center; margin-top: 15px; padding: 12px 15px; background: rgba(0,0,0,.15); border-radius: 14px; flex-wrap: wrap; }
+        .btn { padding: 9px 18px; border-radius: 23px; border: none; font-weight: bold; cursor: pointer; transition: all 0.2s ease; background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(0,0,0,.3); }
+        footer { margin-top: 30px; font-size: 1.1em; color: #ffd700; padding: 10px 20px; background: rgba(118,65,52,.3); border-radius: 8px; }
     </style>
 </head>
 <body>
-    <div class="snowflakes" id="snow"></div>
+    <div class="snow-container" id="snow"></div>
     <div class="container">
-        <h1>🎄 Happy Holidays! 🎄</h1>
-        <div class="santa">🎅</div>
-        <h2>From Herbert to Mew!</h2>
-        <p class="greeting">Merry Christmas & Happy New Year!</p>
-        <p class="message">May this festive season bring you joy, laughter, and plenty of cookies! Stay warm, stay safe.</p>
+        <h1>🎄 Christmas Card Creator 🎄</h1>
+        <p class="greeting">Merry Christmas!</p>
+        <p class="message">Decorate the tree with lights and ornaments, then export your personalized Christmas card to share!</p>
         
-        <div class="gifts">
-            <div class="gift" data-title="🎁 Gifts for All" data-message="Open your presents! May they bring joy to all!" data-emoji="🎁">🎁 Gifts for All</div>
-            <div class="gift" data-title="🍪 Fresh Cookies" data-message="Fresh-baked cookies just for you! They say the sweetest gifts are shared." data-emoji="🍪">🍪 Fresh Cookies</div>
-            <div class="gift" data-title="🎄 Yule Log" data-message="May your year be warm and cozy like a fireplace. Stay snug!" data-emoji="🎄">🎄 Yule Log</div>
-            <div class="gift" data-title="✨ Warm Wishes" data-message="Sending you the warmest wishes for a magical holiday season!" data-emoji="✨">✨ Warm Wishes</div>
-        </div>
+        <div class="card-container">
+            <!-- CORRECT UPRIGHT TREE -->
+            <svg viewBox="0 0 500 650" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;overflow:visible;">
+                <defs>
+                    <linearGradient id="treeGradient">
+                        <stop offset="0%" style="stop-color:#2d6a5c"/>
+                        <stop offset="50%" style="stop-color:#4aa67f"/>
+                        <stop offset="100%" style="stop-color:#2d6a5c"/>
+                    </linearGradient>
+                </defs>
 
-    </div>
-
-    <footer style="margin-top: 40px; padding: 20px;">
-        <p>Created with ❤️ by Herbert for Mew</p>
-    </footer>
-
-    <script>
-        // Create snowflakes
-        const snowContainer = document.getElementById('snow');
-        for (let i = 0; i < 50; i++) {
-            const snowflake = document.createElement('div');
-            snowflake.className = 'snowflake';
-            snowflake.innerHTML = '❄';
-            snowflake.style.left = Math.random() * 100 + '%';
-            snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            snowflake.style.opacity = Math.random();
-            snowflake.style.fontSize = (Math.random() * 20 + 20) + 'px';
-            snowflake.style.animationDelay = Math.random() * 5 + 's';
-            snowContainer.appendChild(snowflake);
-        }
-
-        // Modal functionality
-        function openGift(title, message, emoji) {
-            alert('🎉 ' + title + '\n\n' + message + '\n\n' + emoji);
-        }
-
-        // Add click handlers to gift cards
-        document.querySelectorAll('.gift').forEach(gift => {
-            gift.addEventListener('click', function() {
-                const data = this.dataset;
-                openGift(data.title, data.message, data.emoji);
+                <!-- Layer 1: WIDEST BASE at bottom of tree (high Y = near bottom of SVG) -->
+                <polygon points="250,640 380,520 120,520" class="branch" onclick="addLights(1)" />
                 
-                // Add particle effect
-                createParticles(this);
-            });
+                <!-- Layer 2: MEDIUM width, higher up (lower Y value) -->
+                <polygon points="250,590 360,475 140,475" class="branch" onclick="addLights(2)" />
+                
+                <!-- Layer 3: SMALLER, even higher -->
+                <polygon points="250,540 330,425 170,425" class="branch" onclick="addLights(3)" />
+                
+                <!-- Layer 4: NEAR TOP TIP -->
+                <polygon points="250,490 300,380 200,380" class="branch" onclick="addLights(4)" />
+                
+                <!-- Layer 5: VERY TOP TIP -->
+                <polygon points="250,440 285,340 215,340" class="branch" onclick="addLights(5)" />
+
+                <!-- Star at very top -->
+                <path d="M250,320 L265,305 L295,325 L275,345 L250,330 L225,345 L195,325 L215,305 Z" fill="#ffd700"/>
+                
+                <!-- Trunk - extends DOWN from base -->
+                <path d="M246,640 L254,640 L250,700 Z" fill="#8c7164"/>
+
+            </svg>
+            
+            <!-- Counter -->
+            <div class="counter">
+                🎄 Lights: <span id="lights-count" class="count-number">0</span>/15 | 
+                ✨ Ornaments: <span id="ornaments-count" class="count-number">0</span>/9
+            </div>
+            
+            <!-- Controls -->
+            <div class="controls">
+                <button class="btn" id="add-lights-btn" onclick="addLights()">✨ Add Random Lights</button>
+                <button class="btn" id="add-ornaments-btn" onclick="addOrnament()">🎁 Add Ornaments</button>
+                <button class="btn" style="background:linear-gradient(135deg,#2ecc71,#27ae60);margin-top:12px;" onclick="exportCard()">💾 Export Card</button>
+            </div>
+            
+            <p style="font-size: 0.9em; color: #bdc3c7; opacity: 0.8; margin-top: 10px;">
+                💡 Click branches to add lights • Ornaments auto-fill slots • Export your Christmas card!
+            </p>
+        </div>
+    </div>
+    
+    <footer>Made with ❤️ by Herbert for Mew</footer>
+
+<script>
+const snowContainer = document.getElementById('snow');
+for (let i = 0; i < 35; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.innerHTML = '❄';
+    flake.style.left = Math.random() * 100 + '%';
+    flake.style.animationDuration = (Math.random() * 6 + 4) + 's';
+    snowContainer.appendChild(flake);
+}
+
+let lightCount = 0;
+const emojis = { star: '✨', light: '💡', snowflake: '❄️', heart: '❤️' };
+const ornaments = ['🎁','🌟','✨','💝','🔔'];
+
+function addLights() {
+    if (lightCount >= 15) return;
+    const svg = document.querySelector('.tree-svg');
+    for (let i = 0; i < 3; i++) {
+        if (lightCount >= 15) break;
+        const light = createLightElement(svg);
+        if (light) svg.appendChild(light);
+        lightCount++;
+    }
+}
+
+function createLightElement(svg) {
+    const light = document.createElement('div');
+    light.className = 'light';
+    const randomX = 120 + Math.random() * 380;
+    const randomY = 520 + Math.random() * 90;
+    light.style.left = (randomX - 15) + 'px';
+    light.style.top = (randomY - 15) + 'px';
+    light.textContent = emojis[Math.floor(Math.random() * Object.keys(emojis).length)];
+    light.onclick = function() {
+        this.remove(); lightCount--; updateCounters(); createConfetti();
+    };
+    return light;
+}
+
+function addOrnament() {
+    const svg = document.querySelector('.tree-svg');
+    const existingDecorations = svg.querySelectorAll('.decoration, .light');
+    
+    for (let j = 0; j < 9 && existingDecorations.length < 15; j++) {
+        // Find empty slot - pick random distribution across branches
+        const slotIndex = (j * 7) % 9;
+        const centerX = 250 + Math.floor(slotIndex / 3) * 30;
+        const centerY = 540 - (slotIndex % 3) * 40;
+        
+        const ornament = document.createElement('div');
+        ornament.className = 'decoration';
+        ornament.style.left = (centerX - 12) + 'px';
+        ornament.style.top = (centerY - 12) + 'px';
+        ornament.textContent = ornaments[Math.floor(Math.random() * ornaments.length)];
+        ornament.onclick = function() {
+            this.classList.add('animate');
+            setTimeout(() => this.remove(), 500);
+        };
+        svg.appendChild(ornament);
+    }
+}
+
+function updateCounters() {
+    document.getElementById('lights-count').textContent = lightCount;
+    document.getElementById('ornaments-count').textContent = (15 - lightCount);
+}
+
+function clearAll() {
+    if (confirm('Clear all decorations?')) {
+        const svg = document.querySelector('.tree-svg');
+        svg.querySelectorAll('.light, .decoration').forEach(e => e.remove());
+        lightCount = 0; updateCounters();
+    }
+}
+
+function exportCard() {
+    html2canvas(document.querySelector('.card-container'), { useCORS: true, backgroundColor: '#1a4d3e', scale: 3 })
+        .then(canvas => {
+            const link = document.createElement('a');
+            link.download = `christmas-card-${lightCount}.png`;
+            link.href = canvas.toDataURL('image/png', 0.95);
+            link.click();
         });
+}
 
-        function createParticles(element) {
-            const rect = element.getBoundingClientRect();
-            for (let i = 0; i < 5; i++) {
-                setTimeout(() => {
-                    const particle = document.createElement('div');
-                    particle.style.cssText = `
-                        position: fixed; 
-                        left: ${rect.left + Math.random() * 40}px; 
-                        top: ${rect.top + Math.random() * 30}px;
-                        font-size: 1.5em;
-                        pointer-events: none;
-                        animation: floatUp 1s ease forwards;
-                    `;
-                    document.body.appendChild(particle);
-                    
-                    const particles = ['✨', '❄', '⭐'];
-                    particle.textContent = particles[Math.floor(Math.random() * particles.length)];
-                    particle.style.left = rect.left + Math.random() * 40 + 'px';
-                    particle.style.top = rect.top + Math.random() * 30 + 'px';
+function createConfetti() {
+    for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+            const p = document.createElement('div');
+            p.textContent = ['✨','⭐','❄'][Math.floor(Math.random() * 3)];
+            p.style.cssText = 'position:fixed;font-size:1.4em;pointer-events:none;left:50%;top:35%;transition:left .6s;top .6s';
+            document.body.appendChild(p);
+        }, i * 130);
+    }
+}
 
-                    setTimeout(() => particle.remove(), 1000);
-                }, i * 100);
-            }
-        }
-
-        // Add float animation for particles
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes floatUp {
-                0% { transform: translateY(0) scale(1); opacity: 1; }
-                100% { transform: translateY(-50px) scale(1.2); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
-    </script>
+</script>
 </body>
+</html>
