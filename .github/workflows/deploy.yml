@@ -22,9 +22,5 @@ jobs:
         with:
           node-version: '18'
       
-      - name: Deploy to GitHub Pages using GITHUB_TOKEN
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: main
-          publish_dir: ./
+      - name: Deploy to GitHub Pages using actions/deploy-pages
+        uses: actions/deploy-pages@v4
