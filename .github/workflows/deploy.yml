@@ -11,20 +11,30 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    
+    permissions:
+      pages: write
+      id-token: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
       
-      # Install Node.js for html2canvas
-      - name: Setup Node.js
+      - name: Setup Node.js (for html2canvas)
         uses: actions/setup-node@v4
         with:
           node-version: '18'
       
-      - name: Deploy to GitHub Pages using GITHUB_TOKEN
-        uses: peaceiris/actions-gh-pages@v3
+      # Configure Pages environment for deployment
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      
+      # Upload artifact for deployment
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: main
-          publish_dir: ./
+          path: '.'
+      
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
