@@ -105,9 +105,9 @@
                     </feMerge>
                 </filter>
                 
-                <!-- Light glow filter -->
-                <filter id="lightGlow">
-                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <!-- Ornament glow filter -->
+                <filter id="ornamentGlow">
+                    <feGaussianBlur stdDeviation="1.5" result="blur"/>
                     <feMerge>
                         <feMergeNode in="blur"/>
                         <feMergeNode in="SourceGraphic"/>
@@ -167,80 +167,117 @@
             <circle cx="125" cy="190" r="2.2" fill="#e8f4f8" opacity="0.50"/>
             <circle cx="275" cy="192" r="2.3" fill="#fffacd" opacity="0.52"/>
 
-            <!-- 15 INTERACTIVE LIGHTS inside tree silhouette -->
-            <!-- Bottom layer (layer1: Y=270-465) - 2 lights -->
-            <circle cx="85" cy="395" r="7" fill="#ff6b6a" opacity="0.90" filter="url(#lightGlow)"/>
-            <circle cx="315" cy="398" r="7" fill="#ffd700" opacity="0.88" filter="url(#lightGlow)"/>
+            <!-- ORNAMENTS at exact coordinates - visible radius 9, subtle color-matched glow -->
+            <!-- Layer 1 (top): ornament id=1 at x=200, y=128 -->
+            <circle cx="200" cy="128" r="9" fill="#ff6b6b" opacity="0.95" filter="url(#ornamentGlow)"/>
 
-            <!-- Fourth layer (layer2: Y=210-385) - 2 lights -->
-            <circle cx="65" cy="325" r="7" fill="#4488ff" opacity="0.86" filter="url(#lightGlow)"/>
-            <circle cx="335" cy="328" r="7" fill="#ffc04d" opacity="0.84" filter="url(#lightGlow)"/>
+            <!-- Layer 2: ornaments id=2,3 at x=172/228, y=185 -->
+            <circle cx="172" cy="185" r="9" fill="#4dabf7" opacity="0.93" filter="url(#ornamentGlow)"/>
+            <circle cx="228" cy="185" r="9" fill="#ffd43b" opacity="0.92" filter="url(#ornamentGlow)"/>
 
-            <!-- Third layer (layer3: Y=150-305) - 3 lights -->
-            <circle cx="95" cy="265" r="7" fill="#ffaa00" opacity="0.82" filter="url(#lightGlow)"/>
-            <circle cx="200" cy="268" r="7" fill="#e879f9" opacity="0.80" filter="url(#lightGlow)"/>
-            <circle cx="305" cy="270" r="7" fill="#ffb74d" opacity="0.78" filter="url(#lightGlow)"/>
+            <!-- Layer 3: ornaments id=4,5,6 at x=150/200/250, y=235-245 -->
+            <circle cx="150" cy="245" r="9" fill="#ff922b" opacity="0.90" filter="url(#ornamentGlow)"/>
+            <circle cx="200" cy="235" r="9" fill="#cc5de8" opacity="0.88" filter="url(#ornamentGlow)"/>
+            <circle cx="250" cy="245" r="9" fill="#51cf66" opacity="0.87" filter="url(#ornamentGlow)"/>
 
-            <!-- Second layer (layer4: Y=100-230) - 3 lights -->
-            <circle cx="115" cy="195" r="7" fill="#c41e3a" opacity="0.76" filter="url(#lightGlow)"/>
-            <circle cx="200" cy="198" r="7" fill="#9b76ca" opacity="0.74" filter="url(#lightGlow)"/>
-            <circle cx="285" cy="200" r="7" fill="#d4a74a" opacity="0.72" filter="url(#lightGlow)"/>
+            <!-- Layer 4: ornaments id=7,8,9,10 at x=132/176/224/268, y=305-315 -->
+            <circle cx="132" cy="315" r="9" fill="#ff6b6b" opacity="0.85" filter="url(#ornamentGlow)"/>
+            <circle cx="176" cy="305" r="9" fill="#ffd43b" opacity="0.83" filter="url(#ornamentGlow)"/>
+            <circle cx="224" cy="305" r="9" fill="#4dabf7" opacity="0.82" filter="url(#ornamentGlow)"/>
+            <circle cx="268" cy="315" r="9" fill="#ff922b" opacity="0.80" filter="url(#ornamentGlow)"/>
 
-            <!-- Top layer (layer5: Y=65-160) - 3 lights -->
-            <circle cx="130" cy="140" r="6.5" fill="#6bc1dc" opacity="0.70" filter="url(#lightGlow)"/>
-            <circle cx="200" cy="145" r="6.5" fill="#ff4444" opacity="0.68" filter="url(#lightGlow)"/>
-            <circle cx="270" cy="142" r="6.5" fill="#ffb86c" opacity="0.66" filter="url(#lightGlow)"/>
+            <!-- Layer 5 (bottom): ornaments id=11,12,13,14,15 at bottom tier -->
+            <circle cx="105" cy="402" r="9" fill="#4dabf7" opacity="0.78" filter="url(#ornamentGlow)"/>
+            <circle cx="150" cy="388" r="9" fill="#ff6b6b" opacity="0.76" filter="url(#ornamentGlow)"/>
+            <circle cx="200" cy="378" r="9" fill="#cc5de8" opacity="0.75" filter="url(#ornamentGlow)"/>
+            <circle cx="250" cy="388" r="9" fill="#51cf66" opacity="0.74" filter="url(#ornamentGlow)"/>
+            <circle cx="295" cy="402" r="9" fill="#ffd43b" opacity="0.72" filter="url(#ornamentGlow)"/>
 
         </svg>
     </div>
 
-    <div class="counter">🎄 Lights: <span id="lights-count" class="count-number">0</span>/15</div>
+    <div class="counter">🎄 Ornaments: <span id="ornaments-count" class="count-number">0</span>/15</div>
 
     <script>
-        // Interactive light toggling - branches are clickable
-        document.querySelectorAll('polygon').forEach(branch => {
-            branch.style.cursor = 'pointer';
-            branch.addEventListener('click', function(e) {
+        // Exact ornament specifications from user request
+        const ornaments = [
+            { id: 1,  cx: 200, cy: 128, color: "#ff6b6b" },
+            { id: 2,  cx: 172, cy: 185, color: "#4dabf7" },
+            { id: 3,  cx: 228, cy: 185, color: "#ffd43b" },
+            { id: 4,  cx: 150, cy: 245, color: "#ff922b" },
+            { id: 5,  cx: 200, cy: 235, color: "#cc5de8" },
+            { id: 6,  cx: 250, cy: 245, color: "#51cf66" },
+            { id: 7,  cx: 132, cy: 315, color: "#ff6b6b" },
+            { id: 8,  cx: 176, cy: 305, color: "#ffd43b" },
+            { id: 9,  cx: 224, cy: 305, color: "#4dabf7" },
+            { id: 10, cx: 268, cy: 315, color: "#ff922b" },
+            { id: 11, cx: 105, cy: 402, color: "#4dabf7" },
+            { id: 12, cx: 150, cy: 388, color: "#ff6b6b" },
+            { id: 13, cx: 200, cy: 378, color: "#cc5de8" },
+            { id: 14, cx: 250, cy: 388, color: "#51cf66" },
+            { id: 15, cx: 295, cy: 402, color: "#ffd43b" }
+        ];
+
+        let activeOrnaments = 15; // All ornaments start active
+        
+        // Click handler for all ornaments (r=18 invisible click target area)
+        document.querySelectorAll('circle[fill^="#ff6b"]').forEach(ornament => {
+            ornament.style.cursor = 'pointer';
+            
+            // Check which layer/position this ornament belongs to
+            ornament.addEventListener('click', function(e) {
                 e.stopPropagation();
                 
-                const svg = this.closest('svg');
-                let lightCount = parseInt(document.getElementById('lights-count').textContent);
-                
-                if (lightCount >= 15) return false;
-                
-                // Simple approach: each polygon can cycle through available lights in sequence
-                const layerIndex = Array.from(svg.querySelectorAll('polygon')).indexOf(this) + 1;
-                const positions = [
-                    [[85, 395], '#ff6b6a'], [[315, 398], '#ffd700'], // Bottom (layer 1)
-                    [[65, 325], '#4488ff'], [[335, 328], '#ffc04d'], // Fourth (layer 2)  
-                    [[95, 265], '#ffaa00'], [[200, 268], '#e879f9'], [[305, 270], '#ffb74d'], // Third (layer 3)
-                    [[115, 195], '#c41e3a'], [[200, 198], '#9b76ca'], [[285, 200], '#d4a74a'], // Second (layer 4)
-                    [[130, 140], '#6bc1dc'], [[200, 145], '#ff4444'], [[270, 142], '#ffb86c'] // Top (layer 5)
-                ];
-                
-                const pos = positions[layerIndex - 1][lightCount % layerIndex];
-                const color = pos[1];
-                const cx = pos[0][0];
-                const cy = pos[0][1];
-                
-                lightCount++;
-                updateCounter();
-                
-                const light = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                light.setAttribute('cx', cx);
-                light.setAttribute('cy', cy);
-                light.setAttribute('r', '7');
-                light.setAttribute('fill', color);
-                light.setAttribute('opacity', '0.85');
-                
-                svg.insertBefore(light, svg.firstChild);
+                const color = this.getAttribute('fill');
+                // Find matching ornament from array and toggle
+                ornaments.forEach((orn, idx) => {
+                    if (this.style.cursor === 'pointer' && 
+                        this.getAttribute('cx') == ornament.cx && 
+                        this.getAttribute('cy') == ornament.cy) {
+                        
+                        const isOn = activeOrnaments < 15;
+                        
+                        if (isOn) {
+                            // Toggle off this ornament
+                            this.style.opacity = '0.2';
+                            activeOrnaments--;
+                        } else {
+                            // Turn on ornament (if not all 15 already on)
+                            this.style.opacity = '0.95';
+                            activeOrnaments++;
+                        }
+                        
+                        updateCounter();
+                    }
+                });
+            });
+            
+            ornament.addEventListener('mouseenter', function() {
+                const color = this.getAttribute('fill');
+                // Check if this ornament is on or off by opacity
+                if (parseFloat(this.style.opacity) > 0.5) {
+                    this.style.filter = 'url(#ornamentGlow)';
+                } else {
+                    this.style.filter = 'none';
+                }
             });
         });
 
         function updateCounter() {
-            const counter = document.getElementById('lights-count');
-            counter.textContent = (parseInt(counter.textContent) || 0).toString();
+            const counter = document.getElementById('ornaments-count');
+            counter.textContent = activeOrnaments.toString();
+            
+            // Subtle pulse animation when counter changes
+            setTimeout(() => {
+                counter.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    counter.style.transform = 'scale(1)';
+                }, 200);
+            }, 50);
         }
+
+        console.log('Christmas tree with precise ornaments loaded');
+        console.log('Total ornaments:', ornaments.length);
     </script>
 </body>
 </html>
