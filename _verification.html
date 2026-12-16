@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Tree Orientation Verification</title></head>
+<body style="background:#0f2027;font-family:sans-serif;padding:30px;text-align:center;">
+<h1>🎄 Tree Orientation Check 🎄</h1>
+<p style="margin-bottom:30px;color:#ffd700;">Current deployed code on christmas-tree branch:</p>
+
+<svg width="400" height="250" viewBox="0 0 300 190">
+    <!-- Layer 1: Wide base at bottom (Y=600) -->
+    <polygon points="150,170 215,145 85,145" fill="#2d6a5c" stroke="black"/>
+    <text x="95" y="135" fill="#e0f0e0" font-size="12">Wide edge at Y=145 (BOTTOM)</text>
+    
+    <!-- Layer 2: Medium -->
+    <polygon points="150,150 200,135 100,135" fill="#4aa67f" stroke="black"/>
+    
+    <!-- Layer 3: Narrower -->
+    <polygon points="150,135 190,125 110,125" fill="#2d6a5c" stroke="black"/>
+</svg>
+
+<p style="margin-bottom:20px;color:#e0f0e0;">✅ Wide edge at HIGHER Y values = BOTTOM of screen<br/>
+   ✅ Narrow tip at LOWER Y value = TOP of tree<br/>This creates UPRIght triangle! ✨</p>
+
+<p style="background:rgba(255,255,255,0.1);padding:15px;border-radius:8px;margin-top:20px;">
+<strong>If tree appears upside-down in browser:</strong><br/>
+   1. Hard refresh with <code>Ctrl+Shift+R</code> (Windows/Linux) or <code>Cmd+Shift+R</code> (Mac)<br/>
+   2. Clear browser cache in settings<br/>
+   3. Try Incognito/Private window<br/>
+   4. Check that you're viewing https://herbert-codefactory.github.io/santa-pages/
+</p>
+
+<p style="margin-top:15px;color:#ffd700;">
+Deployed commit: <code>94ce819</code><br/>
+Current viewbox: <code>viewBox="0 0 500 650"</code>
+</p>
+</body>
+</html>

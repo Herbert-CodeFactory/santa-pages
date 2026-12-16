@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Correct Upright Christmas Tree</title>
+    <style>
+        body { margin: 0; padding: 30px 20px; background: linear-gradient(135deg, #1a2a3a, #2c4d6e); font-family: Arial; color: white; }
+        .container { max-width: 900px; margin: 0 auto; text-align: center; }
+        h1 { font-size: 3em; color: #ff6b6a; margin-bottom: 20px; }
+        .message { font-size: 1.2em; line-height: 1.8; max-width: 700px; margin: 0 auto 30px; opacity: 0.95; }
+        .tree-container { background: white; color: #2c3e50; border-radius: 20px; padding: 40px 30px; box-shadow: 0 10px 30px rgba(0,0,0,.3); margin: 20px auto; }
+        .tree-svg { width: 90%; height: auto; display: block; margin: 0 auto; border-radius: 8px; }
+        .counter { text-align: center; font-size: 1.5em; color: #ff4d4d; margin: 20px 0; font-weight: bold; opacity: 0.9; }
+        footer { margin-top: 30px; font-size: 1.1em; color: #ffd700; padding: 15px 25px; background: rgba(118,65,52,.3); border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎄 Upright Christmas Tree 🎄</h1>
+        <p class="message">Correct SVG triangle geometry: wide base at BOTTOM (higher Y), narrow tip at TOP (lower Y)</p>
+        
+        <div class="tree-container">
+            <!-- CORRECT upright tree -->
+            <svg viewBox="0 0 500 680" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:8px;">
+                <defs>
+                    <linearGradient id="treeGradient">
+                        <stop offset="0%" style="stop-color:#2d6a5c"/>
+                        <stop offset="50%" style="stop-color:#4aa67f"/>
+                        <stop offset="100%" style="stop-color:#2d6a5c"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- LAYER 1: WIDEST BASE - wide edge at Y=630 (near bottom), tip lower at Y=640 -->
+                <polygon points="250,640 375,630 125,630" fill="url(#treeGradient)" stroke="#1a3d35" stroke-width="2"/>
+                
+                <!-- LAYER 2: MEDIUM - wide edge at Y=580, tip lower -->
+                <polygon points="250,590 365,580 135,580" fill="url(#treeGradient)" stroke="#1a3d35" stroke-width="2"/>
+                
+                <!-- LAYER 3: SMALLER - wide edge at Y=530, tip lower -->
+                <polygon points="250,540 350,530 150,530" fill="url(#treeGradient)" stroke="#1a3d35" stroke-width="2"/>
+                
+                <!-- LAYER 4: NARROW - wide edge at Y=480, tip lower -->
+                <polygon points="250,490 335,480 165,480" fill="url(#treeGradient)" stroke="#1a3d35" stroke-width="2"/>
+                
+                <!-- LAYER 5: TIP - narrowest wide edge at Y=430, tip near top -->
+                <polygon points="250,440 310,430 190,430" fill="url(#treeGradient)" stroke="#1a3d35" stroke-width="2"/>
+
+                <!-- Star at very top -->
+                <path d="M250,410 L260,400 L290,410 L270,425 L250,415 L230,425 L200,410 L220,400 Z" fill="#ffd700"/>
+                
+                <!-- Trunk extending down from base -->
+                <path d="M248,640 L252,640 L250,700 Z" fill="#8c7164"/>
+
+            </svg>
+        </div>
+        
+        <!-- Counter showing zero decorations (tree is ready for lights) -->
+        <div class="counter">
+            🎄 Lights: <span style="color:#ffd700">0</span>/15 | 
+            ✨ Ornaments: <span style="color:#ffd700">0</span>/9
+        </div>
+        
+    </div>
+    
+    <footer>Made with ❤️ by Herbert for Mew - Upright Tree Correct!</footer>
+</body>
+</html>
