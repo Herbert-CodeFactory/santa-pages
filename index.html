@@ -41,7 +41,7 @@
         
         <div class="card-container">
             <!-- CORRECT UPRIGHT TREE -->
-            <svg viewBox="0 0 500 650" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;overflow:visible;">
+            <svg viewBox="0 0 520 700" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;overflow:visible;">
                 <defs>
                     <linearGradient id="treeGradient">
                         <stop offset="0%" style="stop-color:#2d6a5c"/>
@@ -50,26 +50,26 @@
                     </linearGradient>
                 </defs>
 
-                <!-- Layer 1: WIDEST BASE - wide edge at Y=600 (bottom), tip at Y=630 -->
-                <polygon points="250,630 365,600 135,600" class="branch" onclick="addLights(1)" />
+                <!-- LAYER 1: WIDEST BASE - wide edge at Y=650 (BOTTOM of SVG), tip at Y=670 -->
+                <polygon points="260,670 395,650 125,650" class="branch" onclick="addLights(1)" />
                 
-                <!-- Layer 2: MEDIUM - wide edge at Y=550, tip lower -->
-                <polygon points="250,585 345,550 155,550" class="branch" onclick="addLights(2)" />
+                <!-- LAYER 2: MEDIUM - wide edge at Y=600 (above layer 1), tip lower -->
+                <polygon points="260,620 380,600 140,600" class="branch" onclick="addLights(2)" />
                 
-                <!-- Layer 3: SMALLER - wide edge at Y=505, tip lower -->
-                <polygon points="250,545 330,505 170,505" class="branch" onclick="addLights(3)" />
+                <!-- LAYER 3: SMALLER - wide edge at Y=550 (above layer 2), tip lower -->
+                <polygon points="260,570 370,550 150,550" class="branch" onclick="addLights(3)" />
                 
-                <!-- Layer 4: NARROW - wide edge at Y=460, tip lower -->
-                <polygon points="250,510 315,460 185,460" class="branch" onclick="addLights(4)" />
+                <!-- LAYER 4: NARROW - wide edge at Y=500 (above layer 3), tip lower -->
+                <polygon points="260,520 360,500 160,500" class="branch" onclick="addLights(4)" />
                 
-                <!-- Layer 5: TIP - narrowest wide edge at Y=415, tip at top -->
-                <polygon points="250,470 290,415 210,415" class="branch" onclick="addLights(5)" />
+                <!-- LAYER 5: TIP - narrowest wide edge at Y=450 (highest point), tip near top -->
+                <polygon points="260,470 310,450 210,450" class="branch" onclick="addLights(5)" />
 
                 <!-- Star at very top of tree -->
-                <path d="M250,430 L260,415 L285,425 L268,442 L250,428 L232,442 L215,425 L240,415 Z" fill="#ffd700"/>
+                <path d="M260,430 L270,420 L300,430 L280,445 L260,435 L240,445 L210,430 L230,420 Z" fill="#ffd700"/>
                 
                 <!-- Trunk extending down from tree base -->
-                <path d="M246,630 L254,630 L250,695 Z" fill="#8c7164"/>
+                <path d="M258,670 L262,670 L260,730 Z" fill="#8c7164"/>
 
             </svg>
             
