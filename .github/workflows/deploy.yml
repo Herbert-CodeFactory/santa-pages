@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - christmas-tree
+      - star-fix
     paths:
       - 'index.html'
 
