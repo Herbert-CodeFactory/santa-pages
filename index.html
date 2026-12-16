@@ -42,26 +42,26 @@
                     </linearGradient>
                 </defs>
 
-                <!-- LAYER 1: WIDEST BASE - wide edges at Y=630 (BOTTOM), tip lower -->
-                <polygon points="250,680 375,630 125,630" class="branch" onclick="addLights(1)" />
+                <!-- LAYER 1: WIDEST BASE - wide edges at Y=680 (BOTTOM of viewbox), tip lower at Y=700 -->
+                <polygon points="250,700 390,680 110,680" class="branch" onclick="addLights(1)" />
                 
-                <!-- LAYER 2: MEDIUM - wide edges at Y=580 (above layer 1), tip lower -->
-                <polygon points="250,635 360,580 140,580" class="branch" onclick="addLights(2)" />
+                <!-- LAYER 2: MEDIUM - wide edges at Y=630 (above layer 1), tip lower -->
+                <polygon points="250,650 375,630 125,630" class="branch" onclick="addLights(2)" />
                 
-                <!-- LAYER 3: SMALLER - wide edges at Y=530 (above layer 2), tip lower -->
-                <polygon points="250,585 345,530 155,530" class="branch" onclick="addLights(3)" />
+                <!-- LAYER 3: SMALLER - wide edges at Y=580 (above layer 2), tip lower -->
+                <polygon points="250,600 360,580 140,580" class="branch" onclick="addLights(3)" />
                 
-                <!-- LAYER 4: NARROW - wide edges at Y=480 (above layer 3), tip lower -->
-                <polygon points="250,535 330,480 170,480" class="branch" onclick="addLights(4)" />
+                <!-- LAYER 4: NARROW - wide edges at Y=530 (above layer 3), tip lower -->
+                <polygon points="250,550 345,530 155,530" class="branch" onclick="addLights(4)" />
                 
-                <!-- LAYER 5: TIP - narrowest wide edges at Y=430 (highest), tip near top -->
-                <polygon points="250,485 305,430 195,430" class="branch" onclick="addLights(5)" />
+                <!-- LAYER 5: TIP - narrowest wide edges at Y=480 (highest point), tip near top -->
+                <polygon points="250,500 310,480 190,480" class="branch" onclick="addLights(5)" />
 
-                <!-- Star at very top -->
-                <path d="M250,410 L260,400 L290,410 L270,425 L250,415 L230,425 L200,410 L220,400 Z" fill="#ffd700"/>
+                <!-- Star at very top of tree -->
+                <path d="M250,460 L260,450 L290,460 L270,475 L250,465 L230,475 L200,460 L220,450 Z" fill="#ffd700"/>
                 
-                <!-- Trunk -->
-                <path d="M248,680 L252,680 L250,740 Z" fill="#8c7164"/>
+                <!-- Trunk extending down from tree base -->
+                <path d="M248,700 L252,700 L250,760 Z" fill="#8c7164"/>
 
             </svg>
             
