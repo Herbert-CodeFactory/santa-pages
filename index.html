@@ -38,27 +38,27 @@
                     </linearGradient>
                 </defs>
 
-                <!-- LAYER 1 (bottom): tip at LOW Y=630, wide base at HIGH Y=680 -->
-                <polygon points="260,630 390,680 130,680" class="branch" onclick="addLights(1)" />
-                
-                <!-- LAYER 2 -->
-                <polygon points="260,580 375,630 145,630" class="branch" onclick="addLights(2)" />
-                
-                <!-- LAYER 3 -->
-                <polygon points="260,530 360,580 160,580" class="branch" onclick="addLights(3)" />
-                
-                <!-- LAYER 4 -->
-                <polygon points="260,480 345,530 175,530" class="branch" onclick="addLights(4)" />
-                
-                <!-- LAYER 5 (tip): tip at LOW Y=430, base at HIGH Y=480 -->
-                <polygon points="260,430 310,480 210,480" class="branch" onclick="addLights(5)" />
+                <!-- LAYER 1 (bottom): wide base at HIGH Y=389, tip at LOW Y=362 -->
+                <polygon points="260,362 390,389 130,389" class="branch" onclick="addLights(1)" />
 
-                <!-- Symmetrical 8-pointed Star - alternating outer/inner radii for perfect symmetry -->
-                <!-- Centered at X=260, Y=415; uses outer_r=35 and inner_r=12 -->
-                <path d="M295.0,415.0 268.4852813742386,406.5147186257614 260.0,380.0 251.51471862576142,406.5147186257614 225.0,415.0 251.51471862576142,423.4852813742386 260.0,450.0 268.4852813742386,423.4852813742386 Z" fill="#ffd700"/>
-                
+                <!-- LAYER 2 -->
+                <polygon points="260,325 375,357 145,357" class="branch" onclick="addLights(2)" />
+
+                <!-- LAYER 3 -->
+                <polygon points="260,280 360,317 160,317" class="branch" onclick="addLights(3)" />
+
+                <!-- LAYER 4 -->
+                <polygon points="260,242 345,274 175,274" class="branch" onclick="addLights(4)" />
+
+                <!-- LAYER 5 (tip): base at HIGH Y=274, tip at LOW Y=233 -->
+                <polygon points="260,233 310,274 210,274" class="branch" onclick="addLights(5)" />
+
+                <!-- Symmetrical 8-pointed Star - centered above tree tip at X=260, Y=230 -->
+                <!-- Compact viewBox coordinates -->
+                <path d="M295.0,230.0 268.5,219.7 260.0,184.0 251.5,219.7 225.0,230.0 251.5,240.3 260.0,270.0 268.5,240.3 Z" fill="#ffd700"/>
+
                 <!-- Trunk -->
-                <path d="M258,680 L262,680 L260,740 Z" fill="#8c7164"/>
+                <path d="M258,389 L262,389 L260,420 Z" fill="#8c7164"/>
 
             </svg>
             
