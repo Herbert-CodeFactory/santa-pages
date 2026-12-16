@@ -9,7 +9,7 @@
         .container { max-width: 900px; margin: 0 auto; text-align: center; }
         h1 { font-size: 3em; color: #ff6b6a; margin-bottom: 20px; animation: glow 2s ease-in-out infinite alternate; }
         .greeting { font-size: 1.8em; color: #ffd700; margin-bottom: 25px; }
-        .message { font-size: 1.2em; line-height: 1.6; max-width: 700px; margin: 0 auto 30px; opacity: 0.95; }
+        .message-container { font-size: 1.3em; line-height: 1.6; max-width: 700px; margin: 0 auto 30px; opacity: 0.95; }
         .snow-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; overflow: hidden; }
         .snowflake { position: absolute; color: #e8f4f8; font-size: 2em; animation: fall linear infinite; opacity: 0.6; }
         @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
@@ -28,7 +28,7 @@
         <div class="message-container"></div>
         
         <div class="card-container">
-            <!-- UPRIGHT TREE -->
+            <!-- NARROWER BRANCHES WITH NATURAL OVERLAP AND ABUNDANT SNOW -->
             <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;">
                 <defs>
                     <linearGradient id="treeGradient">
@@ -58,50 +58,38 @@
                         <stop offset="80%" style="stop-color:#ffd700;stop-opacity:0.5"/>
                         <stop offset="100%" style="stop-color:#ffb700;stop-opacity:0.1"/>
                     </radialGradient>
-                    
-                    <!-- Snowflake decorations on branches -->
-                    <g id="snowLayer">
-                        <circle cx="90" cy="365" r="1.5" fill="#e8f4f8" opacity="0.7"/>
-                        <circle cx="180" cy="350" r="1.2" fill="#e8f4f8" opacity="0.5"/>
-                        <circle cx="260" cy="345" r="1.0" fill="#e8f4f8" opacity="0.4"/>
-                        <circle cx="340" cy="360" r="1.3" fill="#e8f4f8" opacity="0.6"/>
-                        <circle cx="95" cy="305" r="1.1" fill="#e8f4f8" opacity="0.5"/>
-                        <circle cx="200" cy="255" r="0.9" fill="#e8f4f8" opacity="0.4"/>
-                        <circle cx="310" cy="240" r="1.0" fill="#e8f4f8" opacity="0.5"/>
-                        <circle cx="265" cy="78" r="0.8" fill="#fffacd" opacity="0.9"/>
-                    </g>
                 </defs>
-                <!-- LAYER 1 (bottom - wide base): HIGH Y=380, LOW Y=320 with red ornaments -->
-                <polygon points="260,320 450,380 70,380" class="branch" onclick="addLights(1)" />
+
+                <!-- LAYER 1 (bottom - wide base): HIGH Y=380, LOW Y=320 with ornaments -->
+                <polygon points="260,320 400,380 120,380" class="branch" onclick="addLights(1)" />
                 <!-- Ornaments on layer 1 -->
-                <circle cx="100" cy="380" r="4" fill="#ff4444"/>
-                <circle cx="260" cy="375" r="4" fill="#ffaa00"/>
-                <circle cx="360" cy="380" r="4" fill="#4488ff"/>
+                <circle cx="125" cy="375" r="3.5" fill="#ff4444"/>
+                <circle cx="260" cy="370" r="3.5" fill="#ffaa00"/>
+                <circle cx="380" cy="375" r="3.5" fill="#4488ff"/>
 
                 <!-- LAYER 2 -->
-                <polygon points="260,260 420,320 100,320" class="branch" onclick="addLights(2)" />
+                <polygon points="260,260 370,315 150,315" class="branch" onclick="addLights(2)" />
                 <!-- Ornaments on layer 2 -->
-                <circle cx="150" cy="320" r="4" fill="#ffaa00"/>
-                <circle cx="310" cy="320" r="4" fill="#4488ff"/>
+                <circle cx="175" cy="305" r="3.5" fill="#ffaa00"/>
+                <circle cx="260" cy="300" r="3.5" fill="#4488ff"/>
 
                 <!-- LAYER 3 -->
-                <polygon points="260,200 380,260 140,260" class="branch" onclick="addLights(3)" />
+                <polygon points="260,200 330,255 190,255" class="branch" onclick="addLights(3)" />
                 <!-- Ornaments on layer 3 -->
-                <circle cx="175" cy="260" r="4" fill="#ff4444"/>
-                <circle cx="260" cy="255" r="4" fill="#ffd700"/>
-                <circle cx="345" cy="260" r="4" fill="#ff4444"/>
+                <circle cx="210" cy="245" r="3.5" fill="#ff4444"/>
+                <circle cx="260" cy="240" r="3.5" fill="#ffd700"/>
+                <circle cx="320" cy="245" r="3.5" fill="#ff4444"/>
 
                 <!-- LAYER 4 -->
-                <polygon points="260,140 345,200 175,200" class="branch" onclick="addLights(4)" />
+                <polygon points="260,140 295,195 225,195" class="branch" onclick="addLights(4)" />
                 <!-- Ornaments on layer 4 -->
-                <circle cx="200" cy="200" r="4" fill="#4488ff"/>
-                <circle cx="260" cy="195" r="4" fill="#ffaa00"/>
+                <circle cx="235" cy="185" r="3.5" fill="#4488ff"/>
+                <circle cx="260" cy="180" r="3.5" fill="#ffaa00"/>
 
                 <!-- LAYER 5 (tip - narrow top): LOW Y=80, HIGH Y=140 with star ornament -->
-                <polygon points="260,80 310,140 210,140" class="branch" onclick="addLights(5)" />
+                <polygon points="260,80 295,140 225,140" class="branch" onclick="addLights(5)" />
 
                 <!-- Symmetrical 8-pointed Star - centered above tree tip at X=260, Y=60 -->
-                <!-- Compact viewBox coordinates with glowing shine effect -->
                 <path d="M295.0,60.0 268.5,49.7 260.0,24.0 251.5,49.7 225.0,60.0 251.5,70.3 260.0,100.0 268.5,70.3 Z" fill="#ffd700" stroke="#ffaa00" stroke-width="1" filter="url(#starGlow)"/>
                 
                 <!-- Highlight overlay for glowing effect -->
@@ -116,7 +104,34 @@
                 <path d="M258,380 L262,380 L260,430 Z" fill="#8c7164"/>
                 
                 <!-- Pine cones at trunk base -->
-                <ellipse cx="260" cy="425" rx="8" ry="5" fill="#cc8866" transform="rotate(15 260 425)"/>
+                <ellipse cx="260" cy="425" rx="6" ry="4" fill="#cc8866" transform="rotate(15 260 425)"/>
+
+                <!-- REALISTIC SNOW - ABUNDANT COVERAGE WITH NATURAL OVERLAP EFFECT -->
+                <circle cx="130" cy="370" r="2.5" fill="#e8f4f8" opacity="0.9"/>
+                <circle cx="160" cy="375" r="2.8" fill="#e8f4f8" opacity="0.85"/>
+                <circle cx="200" cy="372" r="2.3" fill="#e8f4f8" opacity="0.9"/>
+                <circle cx="240" cy="375" r="2.6" fill="#e8f4f8" opacity="0.88"/>
+                <circle cx="280" cy="373" r="2.4" fill="#e8f4f8" opacity="0.9"/>
+                <circle cx="320" cy="376" r="2.7" fill="#e8f4f8" opacity="0.86"/>
+                <circle cx="360" cy="374" r="2.5" fill="#e8f4f8" opacity="0.9"/>
+                <circle cx="155" cy="308" r="2.2" fill="#e8f4f8" opacity="0.85"/>
+                <circle cx="195" cy="305" r="2.0" fill="#e8f4f8" opacity="0.8"/>
+                <circle cx="235" cy="307" r="2.3" fill="#e8f4f8" opacity="0.87"/>
+                <circle cx="260" cy="300" r="1.8" fill="#e8f4f8" opacity="0.75"/>
+                <circle cx="305" cy="306" r="2.1" fill="#e8f4f8" opacity="0.84"/>
+                <circle cx="195" cy="247" r="2.0" fill="#e8f4f8" opacity="0.8"/>
+                <circle cx="230" cy="245" r="1.9" fill="#e8f4f8" opacity="0.78"/>
+                <circle cx="260" cy="242" r="1.7" fill="#e8f4f8" opacity="0.75"/>
+                <circle cx="230" cy="188" r="1.6" fill="#fffaf0" opacity="0.75"/>
+                <circle cx="260" cy="182" r="1.5" fill="#fffaf0" opacity="0.72"/>
+                <circle cx="240" cy="132" r="1.4" fill="#fffafb" opacity="0.7"/>
+                <circle cx="90" cy="360" r="1.8" fill="#fffacd" opacity="0.7"/>
+                <circle cx="350" cy="365" r="1.7" fill="#fffacd" opacity="0.65"/>
+                <circle cx="240" cy="135" r="1.5" fill="#fffaf0" opacity="0.73"/>
+                <circle cx="410" cy="375" r="2.0" fill="#fffacd" opacity="0.8"/>
+                <circle cx="110" cy="372" r="2.1" fill="#e8f4f8" opacity="0.85"/>
+                <circle cx="390" cy="310" r="1.8" fill="#fffacd" opacity="0.78"/>
+                <circle cx="160" cy="250" r="1.6" fill="#e8f4f8" opacity="0.75"/>
 
             </svg>
             
@@ -126,7 +141,7 @@
 
 <script>
 const snowContainer = document.getElementById('snow');
-for (let i = 0; i < 25; i++) {
+for (let i = 0; i < 35; i++) {
     const flake = document.createElement('div');
     flake.className = 'snowflake';
     flake.innerHTML = '❄';
