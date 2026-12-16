@@ -53,8 +53,9 @@
                 <!-- LAYER 5 (tip): tip at LOW Y=430, base at HIGH Y=480 -->
                 <polygon points="260,430 310,480 210,480" class="branch" onclick="addLights(5)" />
 
-                <!-- Fixed 8-pointed Star - two overlapping diamonds for proper geometry -->
-                <path d="M260,410 L273,400 L286,415 L279,426 L260,422 L241,426 L234,415 L247,400 Z" fill="#ffd700"/>
+                <!-- Improved 8-pointed Star - proper continuous path with 8 points (4 outer, 4 inner) -->
+                <!-- Centered at X=260, Y=420; star spans about 180x180 units -->
+                <path d="M260,385 L274,405 L320,405 L302,423 L320,442 L274,442 L260,455 L246,442 L199,442 L208,423 L190,405 L236,405 Z" fill="#ffd700"/>
                 
                 <!-- Trunk -->
                 <path d="M258,680 L262,680 L260,740 Z" fill="#8c7164"/>
