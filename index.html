@@ -27,13 +27,11 @@
     <div class="container">
         <h1>🎄 Upright Christmas Tree 🎄</h1>
         <p class="greeting">Merry Christmas!</p>
-        <p class="message">Correct SVG geometry: wide base at bottom (HIGH Y), narrow tip at top (LOW Y)</p>
+        <p class="message">Correct SVG geometry: wide base at bottom (HIGH Y values near bottom), narrow tip at top (LOW Y value near top)</p>
         
         <div class="card-container">
-            <!-- UPRIGHT TREE - CORRECT GEOMETRY -->
-            <!-- For upright triangle: VERTIX/POINT needs LOWEST Y (near top)
-             Wide BASE needs HIGHEST Y values (near bottom) -->
-            <svg viewBox="0 0 500 680" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;">
+            <!-- UPRIGHT TREE - VERTEX/TIP AT TOP, WIDE BASE AT BOTTOM -->
+            <svg viewBox="0 0 520 700" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;">
                 <defs>
                     <linearGradient id="treeGradient">
                         <stop offset="0%" style="stop-color:#2d6a5c"/>
@@ -42,26 +40,26 @@
                     </linearGradient>
                 </defs>
 
-                <!-- LAYER 1: WIDEST BASE - wide edges at Y=680 (BOTTOM of viewbox), tip lower at Y=700 -->
-                <polygon points="250,700 390,680 110,680" class="branch" onclick="addLights(1)" />
+                <!-- LAYER 1: WIDEST BASE - wide edges at Y=680 (near bottom), tip lower at Y=700 -->
+                <polygon points="260,700 390,680 130,680" class="branch" onclick="addLights(1)" />
                 
                 <!-- LAYER 2: MEDIUM - wide edges at Y=630 (above layer 1), tip lower -->
-                <polygon points="250,650 375,630 125,630" class="branch" onclick="addLights(2)" />
+                <polygon points="260,650 375,630 145,630" class="branch" onclick="addLights(2)" />
                 
                 <!-- LAYER 3: SMALLER - wide edges at Y=580 (above layer 2), tip lower -->
-                <polygon points="250,600 360,580 140,580" class="branch" onclick="addLights(3)" />
+                <polygon points="260,600 360,580 160,580" class="branch" onclick="addLights(3)" />
                 
                 <!-- LAYER 4: NARROW - wide edges at Y=530 (above layer 3), tip lower -->
-                <polygon points="250,550 345,530 155,530" class="branch" onclick="addLights(4)" />
+                <polygon points="260,550 345,530 175,530" class="branch" onclick="addLights(4)" />
                 
                 <!-- LAYER 5: TIP - narrowest wide edges at Y=480 (highest point), tip near top -->
-                <polygon points="250,500 310,480 190,480" class="branch" onclick="addLights(5)" />
+                <polygon points="260,500 310,480 210,480" class="branch" onclick="addLights(5)" />
 
                 <!-- Star at very top of tree -->
-                <path d="M250,460 L260,450 L290,460 L270,475 L250,465 L230,475 L200,460 L220,450 Z" fill="#ffd700"/>
+                <path d="M260,460 L270,450 L300,460 L280,475 L260,465 L240,475 L210,460 L230,450 Z" fill="#ffd700"/>
                 
                 <!-- Trunk extending down from tree base -->
-                <path d="M248,700 L252,700 L250,760 Z" fill="#8c7164"/>
+                <path d="M258,700 L262,700 L260,760 Z" fill="#8c7164"/>
 
             </svg>
             
@@ -88,4 +86,3 @@ function addLights() { if(lightCount >= 15) return; lightCount++; }
 </script>
 </body>
 </html>
-ENDOFFILE && echo "--- Written upright tree file ---"
