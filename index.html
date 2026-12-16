@@ -38,23 +38,23 @@
                     </linearGradient>
                 </defs>
 
-                <!-- LAYER 1 (lowest): widest base at BOTTOM, tip above -->
-                <polygon points="260,680 390,700 130,700" class="branch" onclick="addLights(1)" />
+                <!-- LAYER 1 (bottom): tip at LOW Y=630, wide base at HIGH Y=680 -->
+                <polygon points="260,630 390,680 130,680" class="branch" onclick="addLights(1)" />
                 
                 <!-- LAYER 2 -->
-                <polygon points="260,630 375,650 145,650" class="branch" onclick="addLights(2)" />
+                <polygon points="260,580 375,630 145,630" class="branch" onclick="addLights(2)" />
                 
                 <!-- LAYER 3 -->
-                <polygon points="260,580 360,600 160,600" class="branch" onclick="addLights(3)" />
+                <polygon points="260,530 360,580 160,580" class="branch" onclick="addLights(3)" />
                 
                 <!-- LAYER 4 -->
-                <polygon points="260,530 345,550 175,550" class="branch" onclick="addLights(4)" />
+                <polygon points="260,480 345,530 175,530" class="branch" onclick="addLights(4)" />
                 
-                <!-- LAYER 5 (tip): narrowest at TOP -->
-                <polygon points="260,480 310,500 210,500" class="branch" onclick="addLights(5)" />
+                <!-- LAYER 5 (tip): tip at LOW Y=430, base at HIGH Y=480 -->
+                <polygon points="260,430 310,480 210,480" class="branch" onclick="addLights(5)" />
 
-                <!-- Star -->
-                <path d="M260,460 L270,450 L300,460 L280,475 L260,465 L240,475 L210,460 L230,450 Z" fill="#ffd700"/>
+                <!-- Star above tip -->
+                <path d="M260,410 L270,400 L300,410 L280,425 L260,415 L240,425 L210,410 L230,400 Z" fill="#ffd700"/>
                 
                 <!-- Trunk -->
                 <path d="M258,680 L262,680 L260,740 Z" fill="#8c7164"/>
