@@ -34,10 +34,28 @@
                     <linearGradient id="treeGradient">
                         <stop offset="0%" style="stop-color:#1a4a3c"/>
                         <stop offset="25%" style="stop-color:#3d7a68"/>
-                        <stop offset="50%" style="stop-color:#4faa9f"/>
+                        <stop offset="50%" style="stop-color="#4faa9f"/>
                         <stop offset="75%" style="stop-color:#5dbba8"/>
                         <stop offset="100%" style="stop-color:#2b6a5c"/>
                     </linearGradient>
+                    
+                    <!-- Glowing star shine effect -->
+                    <filter id="starGlow">
+                        <feGaussianBlur stdDeviation="3" result="blur"/>
+                        <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    
+                    <!-- Highlight overlay for star -->
+                    <radialGradient id="starHighlight" cx="50%" cy="50%" r="60%">
+                        <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1"/>
+                        <stop offset="40%" style="stop-color:#ffeaa7;stop-opacity:0.9"/>
+                        <stop offset="70%" style="stop-color:#ffd700;stop-opacity:0.6"/>
+                        <stop offset="100%" style="stop-color:#ffb700;stop-opacity:0.2"/>
+                    </radialGradient>
                 </defs>
 
                 <!-- LAYER 1 (bottom - wide base): HIGH Y=380, LOW Y=320 with red ornaments -->
@@ -70,10 +88,13 @@
                 <polygon points="260,80 310,140 210,140" class="branch" onclick="addLights(5)" />
 
                 <!-- Symmetrical 8-pointed Star - centered above tree tip at X=260, Y=60 -->
-                <!-- Compact viewBox coordinates -->
-                <path d="M295.0,60.0 268.5,49.7 260.0,24.0 251.5,49.7 225.0,60.0 251.5,70.3 260.0,100.0 268.5,70.3 Z" fill="#ffd700"/>
+                <!-- Compact viewBox coordinates with glowing shine effect -->
+                <path d="M295.0,60.0 268.5,49.7 260.0,24.0 251.5,49.7 225.0,60.0 251.5,70.3 260.0,100.0 268.5,70.3 Z" fill="#ffd700" stroke="#ffaa00" stroke-width="1" filter="url(#starGlow)"/>
                 
-                <!-- Sparkles around star -->
+                <!-- Highlight overlay for glowing effect -->
+                <path d="M295.0,60.0 268.5,49.7 260.0,24.0 251.5,49.7 225.0,60.0 251.5,70.3 260.0,100.0 268.5,70.3 Z" fill="url(#starHighlight)" style="mix-blend-mode:overlay"/>
+                
+                <!-- Shine sparkles around star -->
                 <circle cx="240" cy="45" r="2" fill="#fffacd"/>
                 <circle cx="280" cy="45" r="2" fill="#fffacd"/>
                 <circle cx="260" cy="30" r="2" fill="#fffacd"/>
