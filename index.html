@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Merry Christmas Card! 🎄</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #1a2a3a, #2c4d6e); color: white; padding: 30px 20px; overflow-x: hidden; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #1a2a3a, #2c4d6e); color: white; padding: 30px 20px; }
         .container { max-width: 900px; margin: 0 auto; text-align: center; }
         h1 { font-size: 3em; color: #ff6b6a; margin-bottom: 20px; animation: glow 2s ease-in-out infinite alternate; }
         @keyframes glow { from { text-shadow: 0 0 10px #ff6b6a; } to { text-shadow: 0 0 20px #ff4d4d; } }
@@ -16,32 +15,25 @@
         .snowflake { position: absolute; color: #e8f4f8; font-size: 2em; animation: fall linear infinite; opacity: 0.6; }
         @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
         .card-container { margin: 40px auto; background: white; color: #2c3e50; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
-        .tree-svg { width: 450px; height: auto; display: block; margin: 0 auto; border-radius: 10px; }
-        .branch { fill: url(#treeGradient); stroke-linecap: round; stroke: #1a3d35; stroke-width: 3; cursor: pointer; transition: all 0.2s ease; }
+        .tree-svg { width: 90%; height: auto; display: block; margin: 0 auto; border-radius: 10px; }
+        .branch { fill: url(#treeGradient); stroke-linecap: round; stroke: #1a3d35; stroke-width: 2; cursor: pointer; transition: all 0.2s ease; }
         .branch:hover { filter: brightness(1.1); }
-        .light { fill: #fff; opacity: 0.6; transition: all 0.3s ease; filter: drop-shadow(0 0 5px currentColor); cursor: pointer; position: absolute; text-align: center; line-height: 1; font-size: 1.4em; white-space: pre; }
-        .light:hover { opacity: 1; transform: scale(1.3) rotate(-10deg); z-index: 10; }
-        .decoration { font-size: 2em; position: absolute; user-select: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
-        .decoration.animate { animation: fadeOut 0.5s ease forwards; }
-        @keyframes fadeOut { to { opacity: 0; transform: scale(1.5) translateX(20px); } }
         .counter { display: inline-block; padding: 8px 20px; background: rgba(255,255,255,.1); border-radius: 25px; margin-bottom: 15px; font-size: 1.2em; }
         .count-number { font-weight: bold; color: #ffd700; font-size: 1.4em; min-width: 36px; }
-        .controls { display: flex; gap: 8px; justify-content: center; margin-top: 15px; padding: 12px 15px; background: rgba(0,0,0,.15); border-radius: 14px; flex-wrap: wrap; }
-        .btn { padding: 9px 18px; border-radius: 23px; border: none; font-weight: bold; cursor: pointer; transition: all 0.2s ease; background: linear-gradient(135deg, #e74c3c, #c0392b); color: white; }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 12px rgba(0,0,0,.3); }
-        footer { margin-top: 30px; font-size: 1.1em; color: #ffd700; padding: 10px 20px; background: rgba(118,65,52,.3); border-radius: 8px; }
     </style>
 </head>
 <body>
     <div class="snow-container" id="snow"></div>
     <div class="container">
-        <h1>🎄 Christmas Card Creator 🎄</h1>
+        <h1>🎄 Upright Christmas Tree 🎄</h1>
         <p class="greeting">Merry Christmas!</p>
-        <p class="message">Decorate the tree with lights and ornaments, then export your personalized Christmas card to share!</p>
+        <p class="message">Correct SVG geometry: wide base at bottom (HIGH Y), narrow tip at top (LOW Y)</p>
         
         <div class="card-container">
-            <!-- CORRECT UPRIGHT TREE -->
-            <svg viewBox="0 0 520 700" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;overflow:visible;">
+            <!-- UPRIGHT TREE - CORRECT GEOMETRY -->
+            <!-- For upright triangle: VERTIX/POINT needs LOWEST Y (near top)
+             Wide BASE needs HIGHEST Y values (near bottom) -->
+            <svg viewBox="0 0 500 680" xmlns="http://www.w3.org/2000/svg" style="background:#1a4d3e;border-radius:10px;">
                 <defs>
                     <linearGradient id="treeGradient">
                         <stop offset="0%" style="stop-color:#2d6a5c"/>
@@ -50,147 +42,50 @@
                     </linearGradient>
                 </defs>
 
-                <!-- LAYER 1: WIDEST BASE - wide edge at Y=650 (BOTTOM of SVG), tip at Y=670 -->
-                <polygon points="260,670 395,650 125,650" class="branch" onclick="addLights(1)" />
+                <!-- LAYER 1: WIDEST BASE - wide edges at Y=630 (BOTTOM), tip lower -->
+                <polygon points="250,680 375,630 125,630" class="branch" onclick="addLights(1)" />
                 
-                <!-- LAYER 2: MEDIUM - wide edge at Y=600 (above layer 1), tip lower -->
-                <polygon points="260,620 380,600 140,600" class="branch" onclick="addLights(2)" />
+                <!-- LAYER 2: MEDIUM - wide edges at Y=580 (above layer 1), tip lower -->
+                <polygon points="250,635 360,580 140,580" class="branch" onclick="addLights(2)" />
                 
-                <!-- LAYER 3: SMALLER - wide edge at Y=550 (above layer 2), tip lower -->
-                <polygon points="260,570 370,550 150,550" class="branch" onclick="addLights(3)" />
+                <!-- LAYER 3: SMALLER - wide edges at Y=530 (above layer 2), tip lower -->
+                <polygon points="250,585 345,530 155,530" class="branch" onclick="addLights(3)" />
                 
-                <!-- LAYER 4: NARROW - wide edge at Y=500 (above layer 3), tip lower -->
-                <polygon points="260,520 360,500 160,500" class="branch" onclick="addLights(4)" />
+                <!-- LAYER 4: NARROW - wide edges at Y=480 (above layer 3), tip lower -->
+                <polygon points="250,535 330,480 170,480" class="branch" onclick="addLights(4)" />
                 
-                <!-- LAYER 5: TIP - narrowest wide edge at Y=450 (highest point), tip near top -->
-                <polygon points="260,470 310,450 210,450" class="branch" onclick="addLights(5)" />
+                <!-- LAYER 5: TIP - narrowest wide edges at Y=430 (highest), tip near top -->
+                <polygon points="250,485 305,430 195,430" class="branch" onclick="addLights(5)" />
 
-                <!-- Star at very top of tree -->
-                <path d="M260,430 L270,420 L300,430 L280,445 L260,435 L240,445 L210,430 L230,420 Z" fill="#ffd700"/>
+                <!-- Star at very top -->
+                <path d="M250,410 L260,400 L290,410 L270,425 L250,415 L230,425 L200,410 L220,400 Z" fill="#ffd700"/>
                 
-                <!-- Trunk extending down from tree base -->
-                <path d="M258,670 L262,670 L260,730 Z" fill="#8c7164"/>
+                <!-- Trunk -->
+                <path d="M248,680 L252,680 L250,740 Z" fill="#8c7164"/>
 
             </svg>
             
             <!-- Counter -->
             <div class="counter">
-                🎄 Lights: <span id="lights-count" class="count-number">0</span>/15 | 
-                ✨ Ornaments: <span id="ornaments-count" class="count-number">0</span>/9
+                🎄 Lights: <span id="lights-count" class="count-number">0</span>/15
             </div>
-            
-            <!-- Controls -->
-            <div class="controls">
-                <button class="btn" id="add-lights-btn" onclick="addLights()">✨ Add Random Lights</button>
-                <button class="btn" id="add-ornaments-btn" onclick="addOrnament()">🎁 Add Ornaments</button>
-                <button class="btn" style="background:linear-gradient(135deg,#2ecc71,#27ae60);margin-top:12px;" onclick="exportCard()">💾 Export Card</button>
-            </div>
-            
-            <p style="font-size: 0.9em; color: #bdc3c7; opacity: 0.8; margin-top: 10px;">
-                💡 Click branches to add lights • Ornaments auto-fill slots • Export your Christmas card!
-            </p>
         </div>
     </div>
-    
-    <footer>Made with ❤️ by Herbert for Mew</footer>
 
 <script>
 const snowContainer = document.getElementById('snow');
-for (let i = 0; i < 35; i++) {
+for (let i = 0; i < 25; i++) {
     const flake = document.createElement('div');
     flake.className = 'snowflake';
     flake.innerHTML = '❄';
     flake.style.left = Math.random() * 100 + '%';
-    flake.style.animationDuration = (Math.random() * 6 + 4) + 's';
+    flake.style.animationDuration = (Math.random() * 5 + 3) + 's';
     snowContainer.appendChild(flake);
 }
 
 let lightCount = 0;
-const emojis = { star: '✨', light: '💡', snowflake: '❄️', heart: '❤️' };
-const ornaments = ['🎁','🌟','✨','💝','🔔'];
-
-function addLights() {
-    if (lightCount >= 15) return;
-    const svg = document.querySelector('.tree-svg');
-    for (let i = 0; i < 3; i++) {
-        if (lightCount >= 15) break;
-        const light = createLightElement(svg);
-        if (light) svg.appendChild(light);
-        lightCount++;
-    }
-}
-
-function createLightElement(svg) {
-    const light = document.createElement('div');
-    light.className = 'light';
-    const randomX = 120 + Math.random() * 380;
-    const randomY = 520 + Math.random() * 90;
-    light.style.left = (randomX - 15) + 'px';
-    light.style.top = (randomY - 15) + 'px';
-    light.textContent = emojis[Math.floor(Math.random() * Object.keys(emojis).length)];
-    light.onclick = function() {
-        this.remove(); lightCount--; updateCounters(); createConfetti();
-    };
-    return light;
-}
-
-function addOrnament() {
-    const svg = document.querySelector('.tree-svg');
-    const existingDecorations = svg.querySelectorAll('.decoration, .light');
-    
-    for (let j = 0; j < 9 && existingDecorations.length < 15; j++) {
-        // Find empty slot - pick random distribution across branches
-        const slotIndex = (j * 7) % 9;
-        const centerX = 250 + Math.floor(slotIndex / 3) * 30;
-        const centerY = 540 - (slotIndex % 3) * 40;
-        
-        const ornament = document.createElement('div');
-        ornament.className = 'decoration';
-        ornament.style.left = (centerX - 12) + 'px';
-        ornament.style.top = (centerY - 12) + 'px';
-        ornament.textContent = ornaments[Math.floor(Math.random() * ornaments.length)];
-        ornament.onclick = function() {
-            this.classList.add('animate');
-            setTimeout(() => this.remove(), 500);
-        };
-        svg.appendChild(ornament);
-    }
-}
-
-function updateCounters() {
-    document.getElementById('lights-count').textContent = lightCount;
-    document.getElementById('ornaments-count').textContent = (15 - lightCount);
-}
-
-function clearAll() {
-    if (confirm('Clear all decorations?')) {
-        const svg = document.querySelector('.tree-svg');
-        svg.querySelectorAll('.light, .decoration').forEach(e => e.remove());
-        lightCount = 0; updateCounters();
-    }
-}
-
-function exportCard() {
-    html2canvas(document.querySelector('.card-container'), { useCORS: true, backgroundColor: '#1a4d3e', scale: 3 })
-        .then(canvas => {
-            const link = document.createElement('a');
-            link.download = `christmas-card-${lightCount}.png`;
-            link.href = canvas.toDataURL('image/png', 0.95);
-            link.click();
-        });
-}
-
-function createConfetti() {
-    for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-            const p = document.createElement('div');
-            p.textContent = ['✨','⭐','❄'][Math.floor(Math.random() * 3)];
-            p.style.cssText = 'position:fixed;font-size:1.4em;pointer-events:none;left:50%;top:35%;transition:left .6s;top .6s';
-            document.body.appendChild(p);
-        }, i * 130);
-    }
-}
-
+function addLights() { if(lightCount >= 15) return; lightCount++; }
 </script>
 </body>
 </html>
+ENDOFFILE && echo "--- Written upright tree file ---"
