@@ -50,26 +50,26 @@
                     </linearGradient>
                 </defs>
 
-                <!-- Layer 1: WIDEST BASE at bottom of tree (high Y = near bottom of SVG) -->
-                <polygon points="250,640 380,520 120,520" class="branch" onclick="addLights(1)" />
+                <!-- Layer 1: WIDEST BASE - wide edge at Y=600 (bottom), tip at Y=630 -->
+                <polygon points="250,630 365,600 135,600" class="branch" onclick="addLights(1)" />
                 
-                <!-- Layer 2: MEDIUM width, higher up (lower Y value) -->
-                <polygon points="250,590 360,475 140,475" class="branch" onclick="addLights(2)" />
+                <!-- Layer 2: MEDIUM - wide edge at Y=550, tip lower -->
+                <polygon points="250,585 345,550 155,550" class="branch" onclick="addLights(2)" />
                 
-                <!-- Layer 3: SMALLER, even higher -->
-                <polygon points="250,540 330,425 170,425" class="branch" onclick="addLights(3)" />
+                <!-- Layer 3: SMALLER - wide edge at Y=505, tip lower -->
+                <polygon points="250,545 330,505 170,505" class="branch" onclick="addLights(3)" />
                 
-                <!-- Layer 4: NEAR TOP TIP -->
-                <polygon points="250,490 300,380 200,380" class="branch" onclick="addLights(4)" />
+                <!-- Layer 4: NARROW - wide edge at Y=460, tip lower -->
+                <polygon points="250,510 315,460 185,460" class="branch" onclick="addLights(4)" />
                 
-                <!-- Layer 5: VERY TOP TIP -->
-                <polygon points="250,440 285,340 215,340" class="branch" onclick="addLights(5)" />
+                <!-- Layer 5: TIP - narrowest wide edge at Y=415, tip at top -->
+                <polygon points="250,470 290,415 210,415" class="branch" onclick="addLights(5)" />
 
-                <!-- Star at very top -->
-                <path d="M250,320 L265,305 L295,325 L275,345 L250,330 L225,345 L195,325 L215,305 Z" fill="#ffd700"/>
+                <!-- Star at very top of tree -->
+                <path d="M250,430 L260,415 L285,425 L268,442 L250,428 L232,442 L215,425 L240,415 Z" fill="#ffd700"/>
                 
-                <!-- Trunk - extends DOWN from base -->
-                <path d="M246,640 L254,640 L250,700 Z" fill="#8c7164"/>
+                <!-- Trunk extending down from tree base -->
+                <path d="M246,630 L254,630 L250,695 Z" fill="#8c7164"/>
 
             </svg>
             
