@@ -5,7 +5,8 @@ on:
     branches:
       - main
       - christmas-tree
-      - star-fix
+      - ornament-fix
+      - holiday-glow
     paths:
       - 'index.html'
 
