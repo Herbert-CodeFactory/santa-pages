@@ -7,7 +7,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
             font-family: 'Georgia', serif; 
-            background: linear-gradient(160deg, #0a1f28 0%, #1a3d35 50%, #0d242e 100%);
+            background: linear-gradient(160deg, #0a1f28 0%, #1a3d35 40%, #0d242e 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -25,7 +25,7 @@
         }
         .tree-wrapper { 
             position: relative; 
-            margin: 30px auto;
+            margin: 15px auto; /* Reduced vertical spacing */
             width: 80vw;
             height: 65vh;
             display: flex;
@@ -37,13 +37,32 @@
             height: 100%; 
             display: block;
         }
+        
+        /* Falling snow animation */
+        @keyframes fall {
+            0% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(120px) translateX(30px); opacity: 0.4; }
+        }
+        
+        .snowflake {
+            animation: fall 4s ease-in-out infinite;
+        }
+        
+        /* Subtle drift effect */
+        .snowflake:nth-child(even) {
+            animation-delay: -2s;
+        }
+        .snowflake:nth-child(3n) {
+            animation-duration: 5s;
+        }
         .counter { 
             display: inline-block; 
-            padding: 10px 25px; 
-            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 30px; 
+            background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 30px;
-            margin-top: 25px;
+            border-radius: 35px;
+            margin-top: 10px; /* Reduced from 25px to 10px */
             font-size: 1.3em;
             color: #ffeaa7;
             backdrop-filter: blur(10px);
@@ -143,52 +162,54 @@
             <!-- FIVE-POINTED STAR (tree topper) lowered 10px, apex at Y~75 -->
             <polygon id="tree-topper" 
                 points="200,23 208.23,41.67 228.53,43.73 213.31,57.33 217.63,77.27 200,67 182.37,77.27 186.69,57.33 171.47,43.73 191.77,41.67"
-                fill="#ffd43b"/>
+                fill="#ffd43b"
+                filter="url(#starGlow)"
 
-            <!-- SNOWFLAKES - distinct from lights -->
-            <circle cx="105" cy="430" r="3" fill="#e8f4f8" opacity="0.62"/>
-            <circle cx="140" cy="425" r="3.2" fill="#fffaf0" opacity="0.65"/>
-            <circle cx="260" cy="428" r="3.1" fill="#e8f4f8" opacity="0.63"/>
-            <circle cx="295" cy="432" r="3.0" fill="#fffacd" opacity="0.61"/>
+            <!-- SNOWFLAKES - gently falling background with animation -->
+            <circle cx="105" cy="430" r="2.8" class="snowflake" fill="#d4eef8" opacity="0.55"/>
+            <circle cx="140" cy="425" r="3" class="snowflake" fill="#fffafb" opacity="0.58"/>
+            <circle cx="260" cy="428" r="2.9" class="snowflake" fill="#d4eef8" opacity="0.56"/>
+            <circle cx="295" cy="432" r="2.7" class="snowflake" fill="#fffacd" opacity="0.54"/>
             
-            <circle cx="80" cy="370" r="2.8" fill="#e8f4f8" opacity="0.58"/>
-            <circle cx="120" cy="365" r="3.0" fill="#fffafb" opacity="0.60"/>
-            <circle cx="280" cy="372" r="2.9" fill="#e8f4f8" opacity="0.59"/>
+            <circle cx="80" cy="370" r="2.5" class="snowflake" fill="#d4eef8" opacity="0.53"/>
+            <circle cx="120" cy="365" r="2.7" class="snowflake" fill="#fffafb" opacity="0.55"/>
+            <circle cx="280" cy="372" r="2.6" class="snowflake" fill="#d4eef8" opacity="0.54"/>
             
-            <circle cx="70" cy="310" r="2.6" fill="#e8f4f8" opacity="0.55"/>
-            <circle cx="330" cy="312" r="2.7" fill="#fffafd" opacity="0.57"/>
+            <circle cx="70" cy="310" r="2.3" class="snowflake" fill="#d4eef8" opacity="0.51"/>
+            <circle cx="330" cy="312" r="2.4" class="snowflake" fill="#fffafd" opacity="0.52"/>
             
-            <circle cx="95" cy="250" r="2.4" fill="#e8f4f8" opacity="0.52"/>
-            <circle cx="305" cy="252" r="2.5" fill="#fffafb" opacity="0.54"/>
+            <circle cx="95" cy="250" r="2.1" class="snowflake" fill="#d4eef8" opacity="0.49"/>
+            <circle cx="305" cy="252" r="2.2" class="snowflake" fill="#fffafb" opacity="0.50"/>
             
-            <circle cx="125" cy="190" r="2.2" fill="#e8f4f8" opacity="0.50"/>
-            <circle cx="275" cy="192" r="2.3" fill="#fffacd" opacity="0.52"/>
+            <circle cx="125" cy="190" r="1.9" class="snowflake" fill="#d4eef8" opacity="0.47"/>
+            <circle cx="275" cy="192" r="2" class="snowflake" fill="#fffacd" opacity="0.48"/>
 
-            <!-- ORNAMENTS at exact coordinates - visible radius 9, subtle color-matched glow -->
+            <!-- ORNAMENTS at exact coordinates - visible radius 9 -->
+            <!-- Initial state: inactive/dimmer, click makes them bright (handled by JS) -->
             <!-- Layer 1 (top): ornament id=1 at x=200, y=128 -->
-            <circle cx="200" cy="128" r="9" fill="#ff6b6b" opacity="0.95" filter="url(#ornamentGlow)"/>
-
+            <circle cx="200" cy="128" r="9" fill="#ff6b6b" opacity="0.45"/>
+            
             <!-- Layer 2: ornaments id=2,3 at x=172/228, y=185 -->
-            <circle cx="172" cy="185" r="9" fill="#4dabf7" opacity="0.93" filter="url(#ornamentGlow)"/>
-            <circle cx="228" cy="185" r="9" fill="#ffd43b" opacity="0.92" filter="url(#ornamentGlow)"/>
-
+            <circle cx="172" cy="185" r="9" fill="#4dabf7" opacity="0.42"/>
+            <circle cx="228" cy="185" r="9" fill="#ffd43b" opacity="0.40"/>
+            
             <!-- Layer 3: ornaments id=4,5,6 at x=150/200/250, y=235-245 -->
-            <circle cx="150" cy="245" r="9" fill="#ff922b" opacity="0.90" filter="url(#ornamentGlow)"/>
-            <circle cx="200" cy="235" r="9" fill="#cc5de8" opacity="0.88" filter="url(#ornamentGlow)"/>
-            <circle cx="250" cy="245" r="9" fill="#51cf66" opacity="0.87" filter="url(#ornamentGlow)"/>
-
+            <circle cx="150" cy="245" r="9" fill="#ff922b" opacity="0.38"/>
+            <circle cx="200" cy="235" r="9" fill="#cc5de8" opacity="0.36"/>
+            <circle cx="250" cy="245" r="9" fill="#51cf66" opacity="0.35"/>
+            
             <!-- Layer 4: ornaments id=7,8,9,10 at x=132/176/224/268, y=305-315 -->
-            <circle cx="132" cy="315" r="9" fill="#ff6b6b" opacity="0.85" filter="url(#ornamentGlow)"/>
-            <circle cx="176" cy="305" r="9" fill="#ffd43b" opacity="0.83" filter="url(#ornamentGlow)"/>
-            <circle cx="224" cy="305" r="9" fill="#4dabf7" opacity="0.82" filter="url(#ornamentGlow)"/>
-            <circle cx="268" cy="315" r="9" fill="#ff922b" opacity="0.80" filter="url(#ornamentGlow)"/>
-
+            <circle cx="132" cy="315" r="9" fill="#ff6b6b" opacity="0.33"/>
+            <circle cx="176" cy="305" r="9" fill="#ffd43b" opacity="0.31"/>
+            <circle cx="224" cy="305" r="9" fill="#4dabf7" opacity="0.30"/>
+            <circle cx="268" cy="315" r="9" fill="#ff922b" opacity="0.28"/>
+            
             <!-- Layer 5 (bottom): ornaments id=11,12,13,14,15 at bottom tier -->
-            <circle cx="105" cy="402" r="9" fill="#4dabf7" opacity="0.78" filter="url(#ornamentGlow)"/>
-            <circle cx="150" cy="388" r="9" fill="#ff6b6b" opacity="0.76" filter="url(#ornamentGlow)"/>
-            <circle cx="200" cy="378" r="9" fill="#cc5de8" opacity="0.75" filter="url(#ornamentGlow)"/>
-            <circle cx="250" cy="388" r="9" fill="#51cf66" opacity="0.74" filter="url(#ornamentGlow)"/>
-            <circle cx="295" cy="402" r="9" fill="#ffd43b" opacity="0.72" filter="url(#ornamentGlow)"/>
+            <circle cx="105" cy="402" r="9" fill="#4dabf7" opacity="0.26"/>
+            <circle cx="150" cy="388" r="9" fill="#ff6b6b" opacity="0.24"/>
+            <circle cx="200" cy="378" r="9" fill="#cc5de8" opacity="0.23"/>
+            <circle cx="250" cy="388" r="9" fill="#51cf66" opacity="0.22"/>
+            <circle cx="295" cy="402" r="9" fill="#ffd43b" opacity="0.20"/>
 
         </svg>
     </div>
@@ -215,13 +236,12 @@
             { id: 15, cx: 295, cy: 402, color: "#ffd43b" }
         ];
 
-        let activeOrnaments = 15; // All ornaments start active
+        let activeOrnaments = 0; // Start with all ornaments dim/inactive on page load
         
         // Click handler for all ornaments (r=18 invisible click target area)
         document.querySelectorAll('circle[fill^="#ff6b"]').forEach(ornament => {
             ornament.style.cursor = 'pointer';
             
-            // Check which layer/position this ornament belongs to
             ornament.addEventListener('click', function(e) {
                 e.stopPropagation();
                 
@@ -235,13 +255,15 @@
                         const isOn = activeOrnaments < 15;
                         
                         if (isOn) {
-                            // Toggle off this ornament
-                            this.style.opacity = '0.2';
-                            activeOrnaments--;
-                        } else {
-                            // Turn on ornament (if not all 15 already on)
-                            this.style.opacity = '0.95';
+                            // Turn ON this ornament (if not all 15 already on)
+                            this.style.opacity = '0.92';
+                            this.style.filter = 'url(#ornamentGlow)';
                             activeOrnaments++;
+                        } else {
+                            // Toggle off this ornament
+                            this.style.opacity = '0.35';
+                            this.style.filter = 'none';
+                            activeOrnaments--;
                         }
                         
                         updateCounter();
@@ -250,9 +272,9 @@
             });
             
             ornament.addEventListener('mouseenter', function() {
-                const color = this.getAttribute('fill');
-                // Check if this ornament is on or off by opacity
-                if (parseFloat(this.style.opacity) > 0.5) {
+                const opacity = parseFloat(this.style.opacity || '0');
+                // Apply glow when bright, none when dim
+                if (opacity > 0.5) {
                     this.style.filter = 'url(#ornamentGlow)';
                 } else {
                     this.style.filter = 'none';
