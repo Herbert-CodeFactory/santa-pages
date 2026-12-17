@@ -140,36 +140,10 @@
             <polygon points="200,65 140,160 260,160" 
                      fill="url(#layer5)" stroke-linecap: round />
 
-            <!-- FIVE-POINTED STAR (tree topper) at x=200, above tree apex Y~65 -->
-            <filter id="starGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="blur"/>
-                <feMerge>
-                    <feMergeNode in="blur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-            </filter>
-
-            <g id="tree-topper-star">
-                <polygon
-                    points="
-                        200,24
-                        207.6,41.5
-                        226.6,43.3
-                        212.4,55.3
-                        216.5,74.7
-                        200,64
-                        183.5,74.7
-                        187.6,55.3
-                        173.4,43.3
-                        192.4,41.5
-                    "
-                    fill="#ffd43b"
-                    filter="url(#starGlow)"
-                />
-            </g>
-
-            <!-- Star shine highlight -->
-            <circle cx="200" cy="64" r="5" fill="#fff9e6" opacity="0.7"/>
+            <!-- FIVE-POINTED STAR (tree topper) at apex Y=65 -->
+            <polygon id="tree-topper" 
+                points="200,13 208.23,31.67 228.53,33.73 213.31,47.33 217.63,67.27 200,57 182.37,67.27 186.69,47.33 171.47,33.73 191.77,31.67"
+                fill="#ffd43b"/>
 
             <!-- SNOWFLAKES - distinct from lights -->
             <circle cx="105" cy="430" r="3" fill="#e8f4f8" opacity="0.62"/>
