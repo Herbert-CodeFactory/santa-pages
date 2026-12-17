@@ -132,6 +132,83 @@
                         <feMergeNode in="SourceGraphic"/>
                     </feMerge>
                 </filter>
+                
+                <!-- Ornament glass gradients -->
+                <radialGradient id="orn1" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ff9b9b"/>
+                    <stop offset="40%" style="stop-color:#ff6b6b"/>
+                    <stop offset="100%" style="stop-color:#c92a2a"/>
+                </radialGradient>
+                <radialGradient id="orn2" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#74c0fc"/>
+                    <stop offset="40%" style="stop-color:#4dabf7"/>
+                    <stop offset="100%" style="stop-color:#1864ab"/>
+                </radialGradient>
+                <radialGradient id="orn3" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ffe066"/>
+                    <stop offset="40%" style="stop-color:#ffd43b"/>
+                    <stop offset="100%" style="stop-color:#e67700"/>
+                </radialGradient>
+                <radialGradient id="orn4" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ffb347"/>
+                    <stop offset="40%" style="stop-color:#ff922b"/>
+                    <stop offset="100%" style="stop-color:#d9480f"/>
+                </radialGradient>
+                <radialGradient id="orn5" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#e599f7"/>
+                    <stop offset="40%" style="stop-color:#cc5de8"/>
+                    <stop offset="100%" style="stop-color:#862e9c"/>
+                </radialGradient>
+                <radialGradient id="orn6" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#69db7c"/>
+                    <stop offset="40%" style="stop-color:#51cf66"/>
+                    <stop offset="100%" style="stop-color:#2b8a3e"/>
+                </radialGradient>
+                <radialGradient id="orn7" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ff9b9b"/>
+                    <stop offset="40%" style="stop-color:#ff6b6b"/>
+                    <stop offset="100%" style="stop-color:#c92a2a"/>
+                </radialGradient>
+                <radialGradient id="orn8" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ffe066"/>
+                    <stop offset="40%" style="stop-color:#ffd43b"/>
+                    <stop offset="100%" style="stop-color:#e67700"/>
+                </radialGradient>
+                <radialGradient id="orn9" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#74c0fc"/>
+                    <stop offset="40%" style="stop-color:#4dabf7"/>
+                    <stop offset="100%" style="stop-color:#1864ab"/>
+                </radialGradient>
+                <radialGradient id="orn10" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ffb347"/>
+                    <stop offset="40%" style="stop-color:#ff922b"/>
+                    <stop offset="100%" style="stop-color:#d9480f"/>
+                </radialGradient>
+                <radialGradient id="orn11" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#74c0fc"/>
+                    <stop offset="40%" style="stop-color:#4dabf7"/>
+                    <stop offset="100%" style="stop-color:#1864ab"/>
+                </radialGradient>
+                <radialGradient id="orn12" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ff9b9b"/>
+                    <stop offset="40%" style="stop-color:#ff6b6b"/>
+                    <stop offset="100%" style="stop-color:#c92a2a"/>
+                </radialGradient>
+                <radialGradient id="orn13" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#e599f7"/>
+                    <stop offset="40%" style="stop-color:#cc5de8"/>
+                    <stop offset="100%" style="stop-color:#862e9c"/>
+                </radialGradient>
+                <radialGradient id="orn14" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#69db7c"/>
+                    <stop offset="40%" style="stop-color:#51cf66"/>
+                    <stop offset="100%" style="stop-color:#2b8a3e"/>
+                </radialGradient>
+                <radialGradient id="orn15" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" style="stop-color:#ffe066"/>
+                    <stop offset="40%" style="stop-color:#ffd43b"/>
+                    <stop offset="100%" style="stop-color:#e67700"/>
+                </radialGradient>
             </defs>
 
             <!-- TRUNK FIRST: x=183, y=450, width=34, height=70 -->
@@ -185,25 +262,45 @@
             <circle cx="275" cy="192" r="2" class="snowflake" fill="#fffacd" opacity="0.48"/>
 
             <!-- ORNAMENTS at exact coordinates - dim initially, brighten on click -->
-            <circle cx="200" cy="128" r="9" fill="#ff6b6b" opacity="0.4" class="ornament"/>
+            <!-- Top layer -->
+            <circle cx="200" cy="128" r="9" fill="url(#orn1)" opacity="0.4" class="ornament"/>
+            <circle cx="197" cy="125" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
-            <circle cx="172" cy="185" r="9" fill="#4dabf7" opacity="0.4" class="ornament"/>
-            <circle cx="228" cy="185" r="9" fill="#ffd43b" opacity="0.4" class="ornament"/>
+            <!-- Upper layer -->
+            <circle cx="172" cy="185" r="9" fill="url(#orn2)" opacity="0.4" class="ornament"/>
+            <circle cx="169" cy="182" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="228" cy="185" r="9" fill="url(#orn3)" opacity="0.4" class="ornament"/>
+            <circle cx="225" cy="182" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
-            <circle cx="150" cy="245" r="9" fill="#ff922b" opacity="0.4" class="ornament"/>
-            <circle cx="200" cy="235" r="9" fill="#cc5de8" opacity="0.4" class="ornament"/>
-            <circle cx="250" cy="245" r="9" fill="#51cf66" opacity="0.4" class="ornament"/>
+            <!-- Mid layer -->
+            <circle cx="150" cy="245" r="9" fill="url(#orn4)" opacity="0.4" class="ornament"/>
+            <circle cx="147" cy="242" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="200" cy="235" r="9" fill="url(#orn5)" opacity="0.4" class="ornament"/>
+            <circle cx="197" cy="232" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="250" cy="245" r="9" fill="url(#orn6)" opacity="0.4" class="ornament"/>
+            <circle cx="247" cy="242" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
-            <circle cx="132" cy="315" r="9" fill="#ff6b6b" opacity="0.4" class="ornament"/>
-            <circle cx="176" cy="305" r="9" fill="#ffd43b" opacity="0.4" class="ornament"/>
-            <circle cx="224" cy="305" r="9" fill="#4dabf7" opacity="0.4" class="ornament"/>
-            <circle cx="268" cy="315" r="9" fill="#ff922b" opacity="0.4" class="ornament"/>
+            <!-- Lower layer -->
+            <circle cx="132" cy="315" r="9" fill="url(#orn7)" opacity="0.4" class="ornament"/>
+            <circle cx="129" cy="312" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="176" cy="305" r="9" fill="url(#orn8)" opacity="0.4" class="ornament"/>
+            <circle cx="173" cy="302" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="224" cy="305" r="9" fill="url(#orn9)" opacity="0.4" class="ornament"/>
+            <circle cx="221" cy="302" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="268" cy="315" r="9" fill="url(#orn10)" opacity="0.4" class="ornament"/>
+            <circle cx="265" cy="312" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
-            <circle cx="105" cy="402" r="9" fill="#4dabf7" opacity="0.4" class="ornament"/>
-            <circle cx="150" cy="388" r="9" fill="#ff6b6b" opacity="0.4" class="ornament"/>
-            <circle cx="200" cy="378" r="9" fill="#cc5de8" opacity="0.4" class="ornament"/>
-            <circle cx="250" cy="388" r="9" fill="#51cf66" opacity="0.4" class="ornament"/>
-            <circle cx="295" cy="402" r="9" fill="#ffd43b" opacity="0.4" class="ornament"/>
+            <!-- Bottom layer -->
+            <circle cx="105" cy="402" r="9" fill="url(#orn11)" opacity="0.4" class="ornament"/>
+            <circle cx="102" cy="399" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="150" cy="388" r="9" fill="url(#orn12)" opacity="0.4" class="ornament"/>
+            <circle cx="147" cy="385" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="200" cy="378" r="9" fill="url(#orn13)" opacity="0.4" class="ornament"/>
+            <circle cx="197" cy="375" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="250" cy="388" r="9" fill="url(#orn14)" opacity="0.4" class="ornament"/>
+            <circle cx="247" cy="385" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="295" cy="402" r="9" fill="url(#orn15)" opacity="0.4" class="ornament"/>
+            <circle cx="292" cy="399" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
 
         </svg>
     </div>
