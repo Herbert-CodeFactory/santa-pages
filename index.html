@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Merry Christmas!</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -211,37 +212,6 @@
                 </radialGradient>
             </defs>
 
-            <!-- TRUNK FIRST: x=183, y=450, width=34, height=70 -->
-            <rect x="183" y="450" width="34" height="70" rx="2" fill="#7a5f4b" 
-                  stroke="#5d4838" stroke-width="1"/>
-
-            <!-- FOLIAGE POLYGONS (bottom to top) -->
-            <!-- Bottom: 200,270 20,465 380,465 -->
-            <polygon points="200,270 20,465 380,465" 
-                     fill="url(#layer1)" stroke-linecap: round />
-            
-            <!-- Fourth: 200,210 50,385 350,385 -->
-            <polygon points="200,210 50,385 350,385" 
-                     fill="url(#layer2)" stroke-linecap: round />
-            
-            <!-- Third: 200,150 80,305 320,305 -->
-            <polygon points="200,150 80,305 320,305" 
-                     fill="url(#layer3)" stroke-linecap: round />
-            
-            <!-- Second: 200,100 110,230 290,230 -->
-            <polygon points="200,100 110,230 290,230" 
-                     fill="url(#layer4)" stroke-linecap: round />
-            
-            <!-- Top: 200,65 140,160 260,160 -->
-            <polygon points="200,65 140,160 260,160" 
-                     fill="url(#layer5)" stroke-linecap: round />
-
-            <!-- FIVE-POINTED STAR (tree topper) lowered 10px, apex at Y~75 -->
-            <polygon id="tree-topper" 
-                points="200,23 208.23,41.67 228.53,43.73 213.31,57.33 217.63,77.27 200,67 182.37,77.27 186.69,57.33 171.47,43.73 191.77,41.67"
-                fill="#ffd43b"
-                filter="url(#starGlow)"
-
             <!-- SNOWFLAKES - gently falling background with animation -->
             <circle cx="105" cy="430" r="2.8" class="snowflake" fill="#d4eef8" opacity="0.55"/>
             <circle cx="140" cy="425" r="3" class="snowflake" fill="#fffafb" opacity="0.58"/>
@@ -261,46 +231,79 @@
             <circle cx="125" cy="190" r="1.9" class="snowflake" fill="#d4eef8" opacity="0.47"/>
             <circle cx="275" cy="192" r="2" class="snowflake" fill="#fffacd" opacity="0.48"/>
 
+            <!-- SNOWFLAKES are background: drawn first, behind trunk/foliage. -->
+            <!-- TRUNK FIRST: x=183, y=450, width=34, height=70 -->
+            <rect x="183" y="450" width="34" height="70" rx="2" fill="#7a5f4b" 
+                  stroke="#5d4838" stroke-width="1"/>
+
+            <!-- FOLIAGE POLYGONS (bottom to top) -->
+            <!-- Bottom: 200,270 20,465 380,465 -->
+            <polygon points="200,270 20,465 380,465" 
+                     fill="url(#layer1)" />
+            
+            <!-- Fourth: 200,210 50,385 350,385 -->
+            <polygon points="200,210 50,385 350,385" 
+                     fill="url(#layer2)" />
+            
+            <!-- Third: 200,150 80,305 320,305 -->
+            <polygon points="200,150 80,305 320,305" 
+                     fill="url(#layer3)" />
+            
+            <!-- Second: 200,100 110,230 290,230 -->
+            <polygon points="200,100 110,230 290,230" 
+                     fill="url(#layer4)" />
+            
+            <!-- Top: 200,65 140,160 260,160 -->
+            <polygon points="200,65 140,160 260,160" 
+                     fill="url(#layer5)" />
+
+            <!-- REGULAR FIVE-POINTED STAR (closed polygon): R=30, r=11.46, centre (200,38).
+                 Apex y=8, lowest points y=62.27 — sits just above the top foliage tip (y=65). -->
+            <polygon id="tree-topper"
+                points="200,8 206.74,28.73 228.53,28.73 210.9,41.54 217.63,62.27 200,49.46 182.37,62.27 189.1,41.54 171.47,28.73 193.26,28.73"
+                fill="#ffd43b"
+                filter="url(#starGlow)"/>
+
             <!-- ORNAMENTS at exact coordinates - dim initially, brighten on click -->
             <!-- Top layer -->
             <circle cx="200" cy="128" r="9" fill="url(#orn1)" opacity="0.4" class="ornament"/>
-            <circle cx="197" cy="125" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="197" cy="125" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
             <!-- Upper layer -->
             <circle cx="172" cy="185" r="9" fill="url(#orn2)" opacity="0.4" class="ornament"/>
-            <circle cx="169" cy="182" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="169" cy="182" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="228" cy="185" r="9" fill="url(#orn3)" opacity="0.4" class="ornament"/>
-            <circle cx="225" cy="182" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="225" cy="182" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
             <!-- Mid layer -->
             <circle cx="150" cy="245" r="9" fill="url(#orn4)" opacity="0.4" class="ornament"/>
-            <circle cx="147" cy="242" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="147" cy="242" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="200" cy="235" r="9" fill="url(#orn5)" opacity="0.4" class="ornament"/>
-            <circle cx="197" cy="232" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="197" cy="232" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="250" cy="245" r="9" fill="url(#orn6)" opacity="0.4" class="ornament"/>
-            <circle cx="247" cy="242" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="247" cy="242" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
             <!-- Lower layer -->
             <circle cx="132" cy="315" r="9" fill="url(#orn7)" opacity="0.4" class="ornament"/>
-            <circle cx="129" cy="312" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="129" cy="312" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="176" cy="305" r="9" fill="url(#orn8)" opacity="0.4" class="ornament"/>
-            <circle cx="173" cy="302" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="173" cy="302" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="224" cy="305" r="9" fill="url(#orn9)" opacity="0.4" class="ornament"/>
-            <circle cx="221" cy="302" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="221" cy="302" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="268" cy="315" r="9" fill="url(#orn10)" opacity="0.4" class="ornament"/>
-            <circle cx="265" cy="312" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="265" cy="312" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             
             <!-- Bottom layer -->
             <circle cx="105" cy="402" r="9" fill="url(#orn11)" opacity="0.4" class="ornament"/>
-            <circle cx="102" cy="399" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="102" cy="399" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="150" cy="388" r="9" fill="url(#orn12)" opacity="0.4" class="ornament"/>
-            <circle cx="147" cy="385" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="147" cy="385" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="200" cy="378" r="9" fill="url(#orn13)" opacity="0.4" class="ornament"/>
-            <circle cx="197" cy="375" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="197" cy="375" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="250" cy="388" r="9" fill="url(#orn14)" opacity="0.4" class="ornament"/>
-            <circle cx="247" cy="385" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="247" cy="385" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
             <circle cx="295" cy="402" r="9" fill="url(#orn15)" opacity="0.4" class="ornament"/>
-            <circle cx="292" cy="399" r="2.5" fill="#ffffff" opacity="0.6" pointer-events="none"/>
+            <circle cx="292" cy="399" r="2.5" class="ornament-highlight" fill="#ffffff" opacity="0.6" pointer-events="none"/>
 
         </svg>
     </div>
@@ -317,6 +320,10 @@
             element.style.opacity = '0.4';
             element.style.filter = 'none';
             element.style.cursor = 'pointer';
+            const highlight = element.nextElementSibling;
+            if (highlight && highlight.classList.contains('ornament-highlight')) {
+                highlight.style.opacity = '0.25';
+            }
             
             element.addEventListener('click', () => {
                 const active = element.dataset.active !== 'true';
@@ -326,6 +333,9 @@
                 element.style.filter = active
                     ? 'url(#ornamentGlow)'
                     : 'none';
+                if (highlight && highlight.classList.contains('ornament-highlight')) {
+                    highlight.style.opacity = active ? '0.8' : '0.25';
+                }
                 
                 activeOrnaments = document.querySelectorAll(
                     '.ornament[data-active="true"]'
